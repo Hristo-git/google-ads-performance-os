@@ -34,3 +34,25 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Google Ads API reporting
+
+The dashboard uses Google Ads API v26 through `google-ads-api@26.1.0`.
+Use Node.js 22.12+ on the 22.x line, or Node.js 24.x, locally and in the deployment.
+
+- Keep `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and the Ads-scoped
+  `GOOGLE_ADS_REFRESH_TOKEN` from the same existing OAuth setup. Verify that
+  the Google Cloud project owning the OAuth client has Google Ads API access
+  for production accounts. Test access alone is not enough.
+- The dashboard no longer sends `GOOGLE_ADS_DEVELOPER_TOKEN`. Some standalone
+  diagnostics still read that legacy variable; it does not grant API access.
+- Keep `GOOGLE_ADS_LOGIN_CUSTOMER_ID` set to the relevant manager ID when
+  accessing accounts through a manager. Keep the existing target account configuration.
+- In a preview using the existing secure environment configuration, load
+  Campaigns, Daily Stats, and Search Terms for a closed date range on one
+  authorized account. Compare spend, clicks and conversions with the same
+  account, dates, and filters in Google Ads. Then repeat for the other configured markets.
+  Do not paste credentials into tickets, chat, or logs.
+
+If `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION` is returned, check API
+access on the OAuth client's Google Cloud project before rotating credentials.

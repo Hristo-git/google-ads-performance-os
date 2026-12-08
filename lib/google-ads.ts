@@ -68,13 +68,11 @@ export function getClient() {
         console.log("Initializing Google Ads client with:", {
             client_id: process.env.GOOGLE_CLIENT_ID ? "present" : "missing",
             client_secret: process.env.GOOGLE_CLIENT_SECRET ? "present" : "missing",
-            developer_token: process.env.GOOGLE_ADS_DEVELOPER_TOKEN ? "present" : "missing",
         });
 
         client = new GoogleAdsApi({
             client_id: process.env.GOOGLE_CLIENT_ID!,
             client_secret: process.env.GOOGLE_CLIENT_SECRET!,
-            developer_token: process.env.GOOGLE_ADS_DEVELOPER_TOKEN!,
         });
     }
     return client;
